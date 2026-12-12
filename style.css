@@ -1,0 +1,202 @@
+/* テーマ色（変えてよいのはここだけ。白地の文字とのコントラスト比 4.5:1 以上。藍色：#4338ca は白地で 7.9:1） */
+:root{--primary:#4338ca;--primary-hover:#3730a3;--primary-soft:#eef0ff;--primary-line:#c3c7f4;--primary-deep:#312e81;--focus:#d97706;--ink:#17222d;--text:#17222d;--muted:#4f5f6b;--paper:#fff;--bg:#f6f7fb;--line:#d6d9e6;--danger:#b42318;--good:#087443;--hl:#c2410c;font-family:Outfit,'BIZ UDPGothic',sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow:hidden}
+button,a{font:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--primary);color:#fff}.primary:hover{background:var(--primary-hover)}
+.secondary{background:var(--primary-soft);color:var(--primary-deep);border:1px solid var(--primary-line)}
+.ghost{background:transparent;color:var(--primary-deep);text-decoration:underline}
+.danger{color:var(--danger)}
+button:focus-visible,a:focus-visible,math-field:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.emoji-icon{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji'}
+
+/* ===== HOME（高校入試対策シリーズ共通スタート画面） ===== */
+.home{height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,3fr) minmax(360px,2fr);gap:clamp(24px,4vw,64px);padding:clamp(24px,5vh,56px) clamp(28px,6vw,96px)}
+.start{display:grid;place-items:center;text-align:center}
+.start-in{max-width:650px}
+.title{font-size:clamp(1.65rem,3.1vw,2.6rem);line-height:1.35;margin:0 0 32px}
+.start .primary{font-size:1.15rem;padding:16px 36px}
+.about{display:block;margin-top:20px;color:var(--primary-deep)}
+.history-card{min-height:0;border:1px solid var(--line);border-radius:20px;background:#fff;padding:clamp(18px,3vh,30px);display:flex;flex-direction:column;box-shadow:0 8px 24px #24364712}
+.history-card h2{margin:0 0 16px}
+.history-list{min-height:0;flex:1;overflow-y:auto}
+.history-item{padding:12px 0;border-bottom:1px solid #edf1f2}
+.history-card hr{width:100%;border:0;border-top:1px solid var(--line);margin:16px 0}
+.notice{color:var(--muted)}
+
+/* ===== QUESTION ===== */
+.screen{height:100dvh;overflow:hidden;padding:clamp(8px,1.4vh,18px) clamp(14px,3vw,48px) 10px;display:flex;flex-direction:column;gap:8px;position:relative}
+.screen>.top{display:grid;grid-template-columns:120px 1fr 120px;align-items:center;gap:16px;flex:0 0 auto}
+.screen>.top>b:nth-child(2){text-align:center}
+.screen>.top>:last-child{text-align:right}
+.now-score{color:var(--primary-deep)}
+.progress{height:8px;background:#dfe1f3;border-radius:99px;overflow:hidden;margin:0 clamp(120px,10vw,150px);flex:0 0 auto}
+.progress i{display:block;height:100%;background:var(--primary)}
+.problem.work-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,.8fr);gap:14px;flex:1;min-height:0;overflow:hidden}
+.question-card,.support-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;min-height:0}
+.question-card{padding:10px 16px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.scene-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:5px;border:1px solid var(--primary-line);background:#fbfbff;border-radius:14px;padding:8px 12px}
+.scene-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
+.scene-badge{background:var(--primary);color:#fff;border-radius:99px;padding:2px 12px;font-weight:700;font-size:.85rem}
+.scene-dots{display:flex;gap:4px;font-size:.85rem}
+.scene-dots i{font-style:normal;color:var(--muted);padding:0 3px;border-radius:6px}
+.scene-dots i.done{color:var(--primary-deep);text-decoration:line-through}
+.scene-dots i.now{background:var(--primary-soft);color:var(--primary-deep);font-weight:700;outline:2px solid var(--primary-line)}
+.scene-text{font-size:.93rem;line-height:1.5;flex:0 0 auto}
+.scene-visual{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:5px}
+.figure-wrap{flex:1 1 auto;min-height:90px;display:flex;align-items:center;justify-content:center;border:1px solid #e3e5f2;border-radius:10px;background:#fff;overflow:hidden}
+.figure-wrap svg{width:100%;height:100%;max-height:100%;display:block}
+.table-wrap{flex:0 0 auto;overflow-x:auto}
+.data-table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff}
+.data-table th,.data-table td{border:1px solid #c9cde3;padding:3px 6px;text-align:center;min-width:2.6em;height:30px}
+.data-table thead th{background:var(--primary-soft);color:var(--primary-deep)}
+.data-table tbody th{background:#f3f4fb;text-align:left;font-weight:700;white-space:nowrap}
+.data-table td.hidden{background:repeating-linear-gradient(45deg,#f4f5fa,#f4f5fa 5px,#e8eaf3 5px,#e8eaf3 10px)}
+.data-table td.target{background:#fff7e6}
+.target-box{display:inline-block;border:2px solid var(--hl);border-radius:4px;padding:0 6px;font-weight:700;color:#9a3412}
+.data-table .hl{outline:3px solid var(--focus);outline-offset:-3px}
+.replay{display:flex;align-items:center;gap:6px;flex:0 0 auto;flex-wrap:wrap}
+.replay .rp{min-width:44px;min-height:44px;padding:4px 10px;text-decoration:none;border:1px solid var(--primary-line);background:#fff}
+.replay .play{min-width:96px}
+.replay-count{font-weight:700;color:var(--primary-deep);margin-left:6px;font-size:.92rem}
+.ask{flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
+.prompt{font-size:1rem;line-height:1.5}
+.prompt small{font-size:.95em;color:var(--muted)}
+.qno{display:inline-block;margin-right:8px;font-weight:700;color:var(--primary-deep);background:var(--primary-soft);border-radius:8px;padding:0 8px}
+.answer-row{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pre-label{font-weight:700;white-space:nowrap}
+.input-wrap{flex:1;border:2px solid var(--line);border-radius:12px;background:#fff;padding:2px 8px}
+.input-wrap:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.input-wrap math-field{width:100%;border:0;min-height:44px;font-size:1.3rem;outline:0}
+math-field::part(menu-toggle){display:none}
+.unit{font-size:1.15rem;font-weight:700;min-width:1.6em}
+.answer-row .ins{border:1px solid var(--line);background:#fff;min-width:56px;text-decoration:none;color:var(--primary-deep);flex:0 0 auto}
+.answer-row #submit{min-width:clamp(100px,10vw,150px);font-size:1.05rem;flex:0 0 auto;min-height:48px}
+.msg-row{min-height:1.3em;flex:0 0 auto;display:flex;align-items:center}
+.input-msg{color:#9a3412;font-weight:700;font-size:.92rem;border-radius:6px;padding:0 4px}
+.input-msg:empty{display:none}
+.input-msg:not(:empty)+.help{display:none}
+.msg-row .help{font-size:.82rem;color:var(--muted)}
+.input-msg.flash{animation:msgflash .5s ease}@keyframes msgflash{0%{background:#fde68a}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.input-msg.flash{animation:none}}
+.support-card{padding:14px;display:flex;flex-direction:column;overflow:hidden;margin-bottom:68px}
+.support-card h3{margin:0 0 8px;font-size:1.05rem}
+.hint-button{width:100%;margin:0 0 8px}
+.support-scroll{flex:1 1 auto;min-height:2.5rem;overflow-y:auto;scrollbar-gutter:stable;padding-right:4px;position:relative}
+.support-scroll.has-above{box-shadow:inset 0 10px 8px -8px #17222d40}
+.support-scroll.has-more{box-shadow:inset 0 -12px 10px -8px #17222d45}
+.support-scroll.has-above.has-more{box-shadow:inset 0 10px 8px -8px #17222d40,inset 0 -12px 10px -8px #17222d45}
+.support-scroll.has-more::after{content:'▼ 下に続きがあります（スクロール）';position:sticky;bottom:0;display:block;margin-top:4px;padding:4px 8px;text-align:center;font-size:.8rem;font-weight:700;color:var(--primary-deep);background:#ffffffee;border-top:1px solid var(--primary-line);border-radius:8px 8px 0 0}
+.hint-step{display:block;margin:0 0 10px;padding:10px 12px;background:var(--primary-soft);border:1px solid var(--primary-line);border-radius:12px;line-height:1.65;color:#2c2f4a;font-size:.93rem}
+.hint-step-badge{display:inline-grid;place-items:center;width:26px;height:26px;margin:0 8px 4px 0;border-radius:50%;background:var(--primary);color:#fff;font-size:.82rem;font-weight:700}
+.feedback{background:#eef8f1;border-left:4px solid #248344;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.93rem;line-height:1.55}
+.feedback p{margin:.3em 0}
+.feedback.bad{background:#fff1f0;border-color:var(--danger)}
+.feedback.unfinished{background:#fff7e6;border-color:#b45309}.feedback.unfinished>b{color:#92400e}
+.feedback.notation{background:#f5f0ff;border-color:#6d28d9}.feedback.notation>b{color:#5b21b6}
+.feedback.neg{background:#fffbeb;border-color:#a16207}
+.feedback-msg{font-weight:700}
+.feedback .solution{margin:.4em 0;padding:.4em .6em;background:#ffffffb3;border-radius:8px}
+.support-card>#next{flex:0 0 auto;margin-top:8px}
+
+/* 場面の区切り（場面1→場面2） */
+.scene-break{position:absolute;inset:0;z-index:25;display:grid;place-items:center;background:#f6f7fbe6}
+.scene-break-card{background:#fff;border:2px solid var(--primary);border-radius:20px;padding:28px 40px;text-align:center;max-width:560px;box-shadow:0 12px 32px #1e1b4b26}
+.scene-break-card h2{margin:.2em 0 .4em;color:var(--primary-deep)}
+.sb-small{margin:0;color:var(--muted);font-weight:700}
+
+/* 図（SVG）。強調は色だけに頼らず、太さ・形・文字も使う */
+.fig .ln{stroke:#1f2937;stroke-width:2.2;fill:none}
+.fig .dim{stroke:#475569;stroke-width:1.5}
+.fig .lb{fill:#111827;font-family:Outfit,'BIZ UDPGothic',sans-serif;font-weight:600;font-size:18px}
+.fig .lb.small{font-size:15px}
+.fig .lb.tiny{font-size:11px;fill:#9a3412}
+.fig .lb.big{font-size:44px;fill:var(--primary-deep)}
+.fig .lb.muted{fill:#6b7280}
+.fig .post{fill:#7c5a2c;stroke:#3f2d12}
+.fig .chair{fill:#e0e7ff;stroke:var(--primary-deep);stroke-width:2}
+.fig .stone{fill:#fff;stroke:#111827;stroke-width:2}
+.fig .stone.vertex{fill:#111827}
+.fig .cell{fill:#fff;stroke:#94a3b8;stroke-width:1.5}
+.fig .cell.end{fill:#eef0ff;stroke:var(--primary-deep)}
+.fig .cell.target{stroke:var(--hl);stroke-width:3;stroke-dasharray:6 3}
+.fig .marble{fill:#c7d2fe;stroke:var(--primary-deep);stroke-width:1.2}
+.fig .box{fill:#fef3c7;stroke:#92400e;stroke-width:2}
+.fig .bag{fill:#dbeafe;stroke:#1e3a8a;stroke-width:1.6}
+.fig .machine{fill:#eef0ff;stroke:var(--primary-deep);stroke-width:2.5}
+.fig .display{fill:#111827;stroke:#111827}
+.fig .lb.on-dark{fill:#fff;font-size:28px}
+.fig .button{fill:#fee2e2;stroke:#991b1b;stroke-width:2}
+.fig .io{fill:#fff;stroke:#111827;stroke-width:2}
+.fig .card{fill:#fff;stroke:#334155;stroke-width:2}
+.fig .card.current{stroke:var(--hl);stroke-width:4;stroke-dasharray:8 4}
+.fig .arrow{stroke:#334155;stroke-width:2.2;marker-end:none}
+.fig .paper{fill:#fff;stroke:#111827;stroke-width:2;stroke-dasharray:6 4}
+.fig .sq{fill:#e0e7ff;stroke:var(--primary-deep);stroke-width:2}
+.fig .sq.current{fill:#ffedd5;stroke:var(--hl);stroke-width:3.5}
+
+/* 手書き（兄弟アプリと同じ部品） */
+#handwriting-fixed-mount{position:fixed;right:24px;bottom:10px;z-index:30}
+.handwriting-tools{display:flex;gap:8px;padding:8px;background:#ffffffed;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px #17222d24}
+.handwriting-tools[hidden]{display:none!important}
+.handwriting-button{min-height:44px;padding:0 13px;border-radius:10px;border:1px solid var(--primary-line);background:#fff;color:var(--primary-deep);font-weight:700}
+.handwriting-button.is-active{background:var(--primary);color:#fff;border-color:var(--primary)}.handwriting-button.clear-button{color:var(--danger)}.handwriting-button:disabled{opacity:.45;cursor:not-allowed}
+.handwriting-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;touch-action:none;z-index:20;display:none}.handwriting-canvas.is-active{display:block}
+button,math-field,input,textarea,select,a,[role=button],label{position:relative;z-index:40}
+
+/* ===== RESULT ===== */
+.result-screen{max-width:1000px;margin:auto;padding-bottom:22px}
+.result-msg{text-align:center;margin:0;font-weight:700}
+.score{text-align:center;font-size:2.6rem;margin:4px;font-weight:700}
+.result-list{flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 20px}
+.review{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.7}
+.result-actions{display:flex;gap:10px}
+.result-actions button{flex:1;font-size:1.05rem;padding:14px 18px}
+
+/* ===== このアプリについて ===== */
+.legal-screen{max-width:900px;margin:auto;height:100dvh;overflow:hidden;padding:22px;display:flex;flex-direction:column;gap:12px}
+body.legal-body{overflow:hidden}
+.legal-screen h1{margin:0}
+.legal-tabs{display:flex;gap:10px;flex-wrap:wrap}
+.legal-panel{line-height:1.75;flex:1;min-height:0;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 22px}
+.legal-panel h2{margin:1.25rem 0 .4rem}.legal-panel h2:first-child{margin-top:0}
+.legal-panel p{margin:.4rem 0}.legal-panel ul{margin:.4rem 0;padding-left:1.5rem}
+.legal-panel code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--primary-soft);padding:.1rem .3rem;border-radius:4px}
+.license-copy pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}
+
+/* 紙吹雪・お知らせ */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--drift,0),105vh) rotate(540deg);opacity:.85}}
+.mj-warning{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:70;background:#fff7e6;border:1px solid #b45309;border-radius:12px;padding:8px 14px;max-width:90vw}
+
+/* 仮想キーボードが出ている間（html.vk-open）は、高さ固定をゆるめて入力欄・決定・判定をキーボードの上へ（兄弟アプリと同じ） */
+html.vk-open,html.vk-open body{height:auto;min-height:100%;overflow:auto}
+html.vk-open body{padding-bottom:var(--vk-height,0px)}
+html.vk-open .screen,html.vk-open .problem.work-layout,html.vk-open .question-card,html.vk-open .support-card,html.vk-open .scene-panel{height:auto;overflow:visible}
+html.vk-open .figure-wrap{height:200px;flex:none}
+html.vk-open .support-scroll{flex:none;max-height:none;overflow:visible}
+html.vk-open .support-scroll::after{display:none}
+html.vk-open .support-card{margin-bottom:0}
+
+@media (max-height:820px) and (min-width:901px){.scene-text{font-size:.88rem;line-height:1.42}.prompt{font-size:.95rem;line-height:1.42}.data-table th,.data-table td{height:26px;padding:2px 5px;font-size:.85rem}.feedback{padding:8px 10px;margin:6px 0;line-height:1.45;font-size:.88rem}.question-card{gap:5px}}
+@media (max-height:700px) and (min-width:901px){.question-card{padding:8px 12px}.support-card{padding:10px}.screen{gap:6px}.input-wrap math-field{min-height:40px}.answer-row #submit{min-height:44px}.hint-button{margin-bottom:6px}.support-card h3{margin-bottom:4px}}
+@media (max-width:900px){
+  body{overflow:auto}
+  .home{height:auto;min-height:100dvh;overflow:auto;grid-template-columns:1fr;padding:20px}.start{min-height:45dvh}.history-card{min-height:330px}
+  .screen{height:auto;min-height:100dvh;overflow:visible;padding-bottom:96px}
+  .problem.work-layout{grid-template-columns:1fr;overflow:visible}
+  .question-card,.scene-panel{overflow:visible}.figure-wrap{flex:none;aspect-ratio:16/8;height:auto}
+  .support-card{min-height:210px;margin-bottom:0}.progress{margin:0}
+  .answer-row{flex-wrap:wrap}.answer-row .input-wrap{flex:1 1 200px}
+  #handwriting-fixed-mount{right:12px;bottom:12px}
+  .legal-screen{height:auto;min-height:100dvh;overflow:visible}
+}
+@media (max-width:900px){html.vk-open .figure-wrap{aspect-ratio:auto;width:100%}}
+/* 文字（変数）は数式の形で（2026-12-12） */
+.fig .var,.data-table i.var{font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400}
+.data-table i.var{font-size:1.12em}
+.answer-row .ins.comma{min-width:48px;min-height:48px;font-size:1.4rem;font-weight:700;line-height:1}
